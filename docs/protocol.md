@@ -127,10 +127,13 @@ build offers no screen for.
 
 From the strings in GAMEPOWER.exe (the app's own text is encrypted, so this is partial):
 
-- GPU temperature comes from NVIDIA's NVML only; there is no AMD support. The user can
-  pick which GPU. openheatsync also reads AMD GPUs.
+- The only GPU library the app calls directly is NVIDIA's NVML (`nvml.dll`); the user can
+  pick which GPU. No AMD library (ADL) or dynamic library loading was found, so an AMD
+  GPU temperature most likely needs the AIDA64 option below. This was not tested with an
+  AMD card. openheatsync reads AMD GPUs directly.
 - The user picks the CPU temperature sensor from a list. openheatsync mirrors this with
   `--cpu-sensor` and `openheatsync detect`.
-- There are options to read values from AIDA64 and to show Fahrenheit.
+- There are options to read CPU, GPU and disk values from AIDA64 (a separate, paid program)
+  and to show Fahrenheit.
 - The app contains assets for other brands (ZEBRONICS, ihavecpu), so the same display is
   probably sold under other names. Reports are welcome.
