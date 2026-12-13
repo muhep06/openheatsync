@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem or critical bug
+    url: https://github.com/muhep06/openheatsync/security/advisories/new
+    about: Report it privately through GitHub, not in a public issue. See SECURITY.md.

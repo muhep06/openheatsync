@@ -73,3 +73,8 @@ By contributing you agree that your contribution is licensed under
 ```python
 # SPDX-License-Identifier: GPL-3.0-or-later
 ```
+
+## Security and conduct
+
+Report security problems and critical bugs privately, see [SECURITY.md](SECURITY.md).
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
