@@ -1,0 +1,22 @@
+# Installed by the openheatsync .deb package and enabled for every user.
+# Disable for yourself:  systemctl --user disable --now openheatsync
+# Options (e.g. --cpu-sensor, --gpu):  systemctl --user edit openheatsync, then add
+#   [Service]
+#   ExecStart=
+#   ExecStart=/usr/bin/openheatsync run --wait --cpu-sensor k10temp/Tccd1
+# Logs: journalctl --user -u openheatsync
+[Unit]
+Description=openheatsync: CPU/GPU temperatures on the Heat&Sync LCD
+Documentation=https://github.com/muhep06/openheatsync
+# not for system accounts such as the login screen's (gdm)
+ConditionUser=!@system
+
+[Service]
+# --wait: a missing or unplugged display (e.g. after suspend) is waited for quietly
+ExecStart=/usr/bin/openheatsync run --wait
+# only for unexpected crashes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

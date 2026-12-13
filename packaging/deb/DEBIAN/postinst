@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+logged_in_users() {
+    loginctl list-users --no-legend 2>/dev/null | awk '$1 >= 1000 { print $2 }'
+}
+
+if [ "$1" = "configure" ]; then
+    # apply the udev rule to a display that is already plugged in
+    if command -v udevadm >/dev/null 2>&1; then
+        udevadm control --reload-rules || true
+        udevadm trigger --subsystem-match=tty --action=change || true
+    fi
+
+    py3compile -p openheatsync 2>/dev/null || true
+
+    # start at every login, for every user
+    systemctl --global enable openheatsync.service >/dev/null 2>&1 || true
+
+    # start (or restart after an upgrade) for users already logged in, so nobody
+    # has to log out
+    for user in $(logged_in_users); do
+        systemctl --user -M "$user@" daemon-reload >/dev/null 2>&1 || true
+        systemctl --user -M "$user@" restart openheatsync.service >/dev/null 2>&1 || true
+    done
+fi
+
+exit 0

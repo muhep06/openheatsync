@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "remove" ]; then
+    # stopping blanks the screen
+    for user in $(loginctl list-users --no-legend 2>/dev/null | awk '$1 >= 1000 { print $2 }'); do
+        systemctl --user -M "$user@" stop openheatsync.service >/dev/null 2>&1 || true
+    done
+    systemctl --global disable openheatsync.service >/dev/null 2>&1 || true
+fi
+
+py3clean -p openheatsync 2>/dev/null || true
+
+exit 0

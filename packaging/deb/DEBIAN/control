@@ -1,0 +1,20 @@
+Package: openheatsync
+Version: @VERSION@
+Architecture: all
+Maintainer: muhep06 <6313999+muhep06@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: python3 (>= 3.10), python3-serial (>= 3.5), python3-psutil (>= 5.9), systemd
+Recommends: python3-pynvml
+Section: utils
+Priority: optional
+Homepage: https://github.com/muhep06/openheatsync
+Description: CPU/GPU temperatures on the GamePower Heat&Sync v1 case LCD (unofficial)
+ Linux driver for the GamePower Heat&Sync v1 3.5" case display (USB 1a86:5722).
+ The display draws its built-in theme itself; openheatsync reads the CPU and
+ GPU temperature and sends them every 0.8 seconds, like the vendor's
+ Windows-only app.
+ .
+ Installs a udev rule that gives the logged-in user access to the display, and
+ a systemd user service, enabled for every user, that starts at login.
+ .
+ Not affiliated with GamePower.

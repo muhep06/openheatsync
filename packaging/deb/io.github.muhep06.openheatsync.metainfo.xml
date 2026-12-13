@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata: lists openheatsync in software centers (so it can be removed
+     there) and tells them which hardware it supports. -->
+<component>
+  <id>io.github.muhep06.openheatsync</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>openheatsync</name>
+  <summary>CPU and GPU temperatures on the GamePower Heat&amp;Sync display</summary>
+  <description>
+    <p>
+      Linux support for the GamePower Heat&amp;Sync v1 3.5" case display. It shows
+      your CPU and GPU temperature on the display, like the vendor's Windows-only
+      app does, and starts by itself at every login.
+    </p>
+    <p>
+      Unofficial: not made, endorsed or supported by GamePower.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/muhep06/openheatsync</url>
+  <url type="bugtracker">https://github.com/muhep06/openheatsync/issues</url>
+  <developer id="io.github.muhep06">
+    <name>muhep06</name>
+  </developer>
+  <provides>
+    <modalias>usb:v1A86p5722d*</modalias>
+    <binary>openheatsync</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-13"/>
+  </releases>
+</component>

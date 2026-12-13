@@ -1,0 +1,27 @@
+# openheatsync user service: starts at login, blanks the screen at logout/shutdown.
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp openheatsync.service ~/.config/systemd/user/
+#   systemctl --user enable --now openheatsync
+#
+# Options (e.g. --cpu-sensor, --gpu): systemctl --user edit openheatsync, then add
+#   [Service]
+#   ExecStart=
+#   ExecStart=%h/.local/bin/openheatsync run --wait --cpu-sensor k10temp/Tccd1
+# Logs: journalctl --user -u openheatsync
+[Unit]
+Description=openheatsync: CPU/GPU temperatures on the Heat&Sync LCD
+Documentation=https://github.com/muhep06/openheatsync
+# not for system accounts such as the login screen's (gdm)
+ConditionUser=!@system
+
+[Service]
+# pipx installs the command here; change the path if you installed it elsewhere
+# --wait: a missing or unplugged display (e.g. after suspend) is waited for quietly
+ExecStart=%h/.local/bin/openheatsync run --wait
+# only for unexpected crashes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

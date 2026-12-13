@@ -1,0 +1,10 @@
+# openheatsync: GamePower Heat&Sync v1 3.5" LCD (USB 1a86:5722, serial USB35INCHIPSV2)
+#
+#   sudo cp 60-openheatsync.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger
+#
+# - TAG+="uaccess": the user logged in at the computer may open the port (no dialout
+#   group, not world-writable). Must be numbered below 73 to take effect.
+# - creates /dev/openheatsync
+# - ID_MM_DEVICE_IGNORE: stops ModemManager from probing the display as a modem
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5722", TAG+="uaccess", SYMLINK+="openheatsync", ENV{ID_MM_DEVICE_IGNORE}="1"

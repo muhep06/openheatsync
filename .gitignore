@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Never commit vendor software or decompiled code
+*.msix
+*.exe
+*.dll
+re/
+
+# Personal notes for Claude Code (kept on this disk, never published)
+CLAUDE.local.md
